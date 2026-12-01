@@ -1,7 +1,7 @@
 # Documentation du portfolio Pierre Bousquet
 
-> Point d’entrée technique et fonctionnel du projet — état au 12 octobre 2026.
-> Les évolutions de l’accueil et de l’édition des textes sont déployées sur Vercel ; la migration Supabase des textes est appliquée. La nouvelle page d’avis Google est encore locale.
+> Point d’entrée technique et fonctionnel du projet — état local au 1er décembre 2026.
+> La variante `/accueil-v2` est une route de comparaison non indexée.
 
 ## Sommaire
 
@@ -32,6 +32,8 @@ Ce projet est le portfolio de **Pierre Bousquet**, photographe. Le site présent
 
 La page d’accueil du code local comprend une photo avec parallaxe et une signature « Studio Pierro » qui se réduit et remonte dans l’en-tête pendant le défilement. Les préférences de mouvement réduit sont prises en compte. Les fonds sombres utilisent `#141415`. La signature est temporaire en attendant le logo définitif.
 
+La route `/accueil-v2` propose une couverture alternative et un accès direct aux trois galeries. Elle réutilise les photos de l’accueil, les textes du back-office et l’animation existante. Ses styles restent isolés dans `app/accueil-v2/page.module.css`. Elle adapte trois effets de React Bits, Skiper UI et Vengeance UI ; leurs sources et licences figurent dans [`third-party-ui.md`](./third-party-ui.md). Cette route de comparaison est exclue de l’indexation et du sitemap.
+
 ## Architecture
 
 ```mermaid
@@ -50,6 +52,8 @@ flowchart LR
 ```
 
 Les pages publiques sont des **Server Components** par défaut. Elles chargent les contenus via `lib/`, puis transmettent les données aux composants d’interface. Les composants qui ont besoin du navigateur, comme le tableau de bord, la lightbox ou l’animation de l’accueil, utilisent `"use client"`.
+
+Une carte interactive locale des pages, composants et flux est générée dans [`floorplan/index.html`](../floorplan/index.html). Floorplan garde ce dossier hors de Git ; ce document reste la référence versionnée pour les décisions d’architecture.
 
 La session Supabase repose sur les cookies. [`proxy.ts`](../proxy.ts) rafraîchit la session sur les requêtes concernées ; [`lib/supabase/server.ts`](../lib/supabase/server.ts) crée le client serveur et `requireAdmin()` vérifie à la fois l’utilisateur connecté et sa présence dans `admin_users`. Chaque route d’écriture refait cette vérification. Les politiques RLS de Supabase restent le dernier contrôle d’accès aux données et au Storage.
 
@@ -81,6 +85,7 @@ L’alias TypeScript `@/` pointe vers la racine du projet. Les types applicatifs
 | Route | Fonction | Source principale |
 | --- | --- | --- |
 | `/` | Accueil, présentation, compétences, univers, contact | [`app/page.tsx`](../app/page.tsx) |
+| `/accueil-v2` | Couverture alternative à comparer, sans indexation | [`app/accueil-v2/page.tsx`](../app/accueil-v2/page.tsx) |
 | `/galerie/[slug]` | Galeries Shooting, Spectacle vivant et Sport | [`app/galerie/[slug]/page.tsx`](<../app/galerie/[slug]/page.tsx>) |
 | `/avis-clients` | Invitation à laisser un avis sur Google | [`app/avis-clients/page.tsx`](../app/avis-clients/page.tsx) |
 | `/contact` | Téléphone, Instagram et courriel | [`app/contact/page.tsx`](../app/contact/page.tsx) |

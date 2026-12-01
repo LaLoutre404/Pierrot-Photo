@@ -1,0 +1,436 @@
+.cover {
+  isolation: isolate;
+  background: #141415;
+}
+
+.cover::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 43%;
+  background: #141415;
+  content: "";
+}
+
+.coverImage {
+  inset: -12% 0 -12% 39%;
+  min-height: 124%;
+  background: #242323;
+}
+
+.coverImage img {
+  filter: saturate(0.75) contrast(1.08);
+  object-position: center 42%;
+}
+
+.veil {
+  z-index: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(20, 20, 21, 0.08) 57%, rgba(20, 20, 21, 0.27) 100%);
+}
+
+.content {
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: stretch;
+  justify-items: stretch;
+  min-height: calc(100svh - var(--header-height));
+  padding: clamp(2rem, 3.5vw, 4rem) 4vw clamp(5.5rem, 8vw, 8rem);
+  text-align: left;
+}
+
+.topline,
+.bottomline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.topline {
+  width: min(33%, 24rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  padding-top: 1.25rem;
+}
+
+.topline p,
+.topline span,
+.bottomline span {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.topline span {
+  color: #d7bc99;
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 4rem;
+}
+
+.headline p {
+  max-width: 22rem;
+  margin: 0 0 1.8rem 0.35rem;
+  color: #e4d7c7;
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-align: left;
+  text-transform: none;
+}
+
+.headline h1 {
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(5rem, 14.2vw, 14rem);
+  font-weight: 600;
+  letter-spacing: -0.085em;
+  line-height: 0.8;
+  overflow-wrap: anywhere;
+}
+
+.bottomline {
+  max-width: 60%;
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
+  padding-top: 1.2rem;
+}
+
+.bottomline a {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.bottomline a:hover,
+.bottomline a:focus-visible {
+  color: #d7bc99;
+}
+
+.bottomline a span {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Vengeance UI / LineHoverLink, variante slide adaptée au lien Next.js. */
+.lineHoverLink {
+  position: relative;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.lineHoverLink::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.3rem;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms ease;
+}
+
+.lineHoverLink:hover::after,
+.lineHoverLink:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.scroll {
+  z-index: 3;
+  bottom: 2rem;
+  left: 4vw;
+  color: #d7bc99;
+}
+
+.vertical {
+  position: absolute;
+  z-index: 2;
+  right: 1.6vw;
+  top: 50%;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+
+.index {
+  padding: clamp(5rem, 9vw, 9rem) 4vw clamp(6rem, 10vw, 10rem);
+  background: #e9e5dc;
+  color: #141415;
+}
+
+.indexIntro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
+}
+
+.indexIntro p {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.indexIntro h2 {
+  max-width: 60%;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.8rem, 6vw, 6.5rem);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* React Bits / GradientText, palette adaptée à la direction photo. */
+.gradientText {
+  background: linear-gradient(110deg, #141415 15%, #8f6448 42%, #141415 70%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientSweep 9s ease-in-out infinite alternate;
+}
+
+@keyframes gradientSweep {
+  to { background-position: 100% 0; }
+}
+
+.indexGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.5vw, 1.5rem);
+}
+
+.indexCard {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #232322;
+  color: #fff;
+}
+
+.indexPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+  transition: transform 500ms ease;
+}
+
+.indexPhoto img {
+  object-fit: cover;
+}
+
+.indexCard:hover .indexPhoto,
+.indexCard:focus-visible .indexPhoto {
+  transform: scale(1.045);
+}
+
+.indexCard::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(20, 20, 21, 0.9));
+  content: "";
+  pointer-events: none;
+}
+
+/* Skiper UI / ProgressiveBlur, appliqué au bas des photographies. */
+.progressiveBlur {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 40%;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 75%);
+  mask-image: linear-gradient(to bottom, transparent, #000 75%);
+}
+
+.indexNumber,
+.indexLabel {
+  position: absolute;
+  z-index: 2;
+}
+
+.designCredit {
+  margin: 2.5rem 0 0;
+  color: #69635e;
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.designCredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.indexNumber {
+  top: 1.5rem;
+  left: 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.indexLabel {
+  right: 1.5rem;
+  bottom: 1.6rem;
+  left: 1.5rem;
+}
+
+.indexLabel > span:first-child {
+  color: #d7bc99;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.indexLabel h3 {
+  margin: 0.55rem 2rem 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 3.7vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.indexLabel > span:last-child {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .cover::before {
+    width: 48%;
+  }
+
+  .coverImage {
+    inset-inline-start: 44%;
+  }
+
+  .topline {
+    width: 43%;
+  }
+
+  .bottomline {
+    max-width: 75%;
+  }
+}
+
+@media (max-width: 700px) {
+  .cover::before {
+    width: 100%;
+    background: linear-gradient(180deg, rgba(20, 20, 21, 0.2) 12%, rgba(20, 20, 21, 0.1) 40%, #141415 88%);
+  }
+
+  .coverImage {
+    inset: -10% 0 20% 0;
+    min-height: 90%;
+  }
+
+  .veil {
+    display: none;
+  }
+
+  .content {
+    padding: 2rem 1.2rem 5.5rem;
+  }
+
+  .topline {
+    width: 100%;
+  }
+
+  .headline {
+    justify-content: flex-end;
+    padding-top: 8rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .headline p {
+    max-width: 18rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.84rem;
+  }
+
+  .headline h1 {
+    font-size: clamp(3.2rem, 16vw, 7rem);
+  }
+
+  .bottomline {
+    max-width: 100%;
+  }
+
+  .scroll {
+    left: 1.2rem;
+  }
+
+  .vertical {
+    display: none;
+  }
+
+  .index {
+    padding: 5rem 1.2rem 6rem;
+  }
+
+  .indexIntro {
+    display: block;
+  }
+
+  .indexIntro h2 {
+    max-width: 100%;
+    margin-top: 1.2rem;
+    text-align: left;
+  }
+
+  .indexGrid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .indexPhoto {
+    aspect-ratio: 5 / 4;
+  }
+
+  .indexLabel h3 {
+    font-size: clamp(2.8rem, 11vw, 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexPhoto,
+  .lineHoverLink::after {
+    transition: none;
+  }
+
+  .gradientText {
+    animation: none;
+    background-position: 0 0;
+  }
+}
