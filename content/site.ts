@@ -48,7 +48,6 @@ export const categoryContent: Record<
     shortTitle: string;
     description: string;
     themeColor: string;
-    textColor: string;
     eyebrow: string;
   }
 > = {
@@ -57,7 +56,6 @@ export const categoryContent: Record<
     shortTitle: "Portraits",
     eyebrow: "Portrait · Extérieur",
     themeColor: "#e6c99c",
-    textColor: "#2b2927",
     description:
       "Chaque séance photo est une rencontre, un échange destiné à mettre en lumière votre personnalité et votre singularité. Que ce soit pour un portrait artistique, un projet professionnel ou un souvenir personnel, j’accorde une attention particulière à vos attentes et à l’atmosphère que vous souhaitez transmettre. Le résultat : des images authentiques, élégantes et uniques, qui vous ressemblent pleinement.",
   },
@@ -66,7 +64,6 @@ export const categoryContent: Record<
     shortTitle: "Sur scène",
     eyebrow: "Concert · Théâtre · Événement",
     themeColor: "#f0d8a8",
-    textColor: "#302b26",
     description:
       "Sur scène, chaque détail compte : un regard, une posture, un jeu de lumière. Mon approche consiste à capter l’essence même de la performance, qu’il s’agisse d’un concert, d’une pièce de théâtre ou d’un événement culturel. J’aime retranscrire la puissance des émotions et l’ambiance singulière du spectacle, afin d’en prolonger la magie bien au-delà du moment vécu.",
   },
@@ -75,7 +72,6 @@ export const categoryContent: Record<
     shortTitle: "En mouvement",
     eyebrow: "Intensité · Énergie · Dépassement",
     themeColor: "#a85b1d",
-    textColor: "#fff7ed",
     description:
       "La photographie sportive demande une grande réactivité et une attention particulière aux détails. Mon objectif est de figer l’intensité du mouvement et l’émotion de l’instant, qu’il s’agisse d’un geste technique, d’une expression de concentration ou de la célébration d’une victoire. Chaque image devient ainsi le reflet de l’énergie, de la passion et du dépassement de soi propres aux athlètes.",
   },

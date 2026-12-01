@@ -1,6 +1,6 @@
-# Composants d’interface de l’accueil v2
+# Composants d’interface du site
 
-La route `/accueil-v2` adapte trois composants à copier dans son CSS local. Aucun script tiers ni dépendance npm n’est chargé par ces effets. Les couleurs, les liens et les textes restent ceux du projet.
+La page d’accueil `/` adapte trois composants à copier dans son CSS local. Les autres pages publiques reprennent cette direction visuelle. Aucun script tiers ni dépendance npm n’est chargé par ces effets. Les couleurs, les liens et les textes restent ceux du projet.
 
 | Effet | Source | Utilisation |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ La route `/accueil-v2` adapte trois composants à copier dans son CSS local. Auc
 | Flou progressif | [ProgressiveBlur, Skiper UI](https://www.skiper-ui.com/v1/skiper41) | Bas des cartes photo |
 | Soulignement au survol | [LineHoverLink, Vengeance UI](https://www.vengenceui.com/components/line-hover-link) | Lien de contact du héros |
 
-La version gratuite de Skiper UI demande une attribution. Elle figure sous les cartes sur `/accueil-v2`.
+La version gratuite de Skiper UI demande une attribution. Elle figure sous les cartes sur `/`.
 
 ## Notices de licence
 

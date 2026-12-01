@@ -51,15 +51,7 @@ export default async function GalleryPage({
   const galleryPhotos = orderedPhotos.slice(heroPhotoCount);
 
   return (
-    <article
-      className="gallery-page"
-      style={
-        {
-          "--category-color": content.themeColor,
-          "--category-text": content.textColor,
-        } as React.CSSProperties
-      }
-    >
+    <article className="gallery-page">
       <header className={`gallery-hero gallery-hero--${typedSlug}`}>
         <div className="gallery-hero__copy">
           <h1>{t[`gallery.${typedSlug}.title`]}</h1>

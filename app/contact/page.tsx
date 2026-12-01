@@ -11,6 +11,7 @@ export default async function ContactPage() {
   const t = await getSiteTexts();
   return (
     <section className="contact-page">
+      <p className="contact-page__eyebrow">{t["home.contact.kicker"]}</p>
       <h1>{t["contact.title"]}</h1>
       <p className="contact-page__intro">{t["contact.intro"]}</p>
       <div className="contact-links">

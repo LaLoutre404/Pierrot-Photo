@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PhotoFrame } from "@/components/photo-frame";
 import { HomeHeroMotion } from "@/components/home-hero-motion";
-import {
-  categoryContent,
-  categorySlugs,
-} from "@/content/site";
+import { PhotoFrame } from "@/components/photo-frame";
+import { categorySlugs } from "@/content/site";
 import { getSiteTexts } from "@/lib/get-site-texts";
 import { HOME_UNIVERSE_SLOTS } from "@/lib/home-slots";
 import { getHomePhotos } from "@/lib/photos";
+import styles from "./page.module.css";
+
+// Variantes ciblées de GradientText (React Bits), ProgressiveBlur (Skiper UI)
+// et LineHoverLink (Vengeance UI) : voir docs/third-party-ui.md.
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -26,28 +27,70 @@ export default async function HomePage() {
       <noscript>
         <style>{`body:has(.home-hero) .wordmark{visibility:visible!important;transform:none!important} .home-hero .home-hero__content{visibility:visible!important;opacity:1!important}`}</style>
       </noscript>
-      <section className="home-hero" aria-labelledby="portfolio-title">
+
+      <section className={`home-hero ${styles.cover}`} aria-labelledby="portfolio-title">
         <HomeHeroMotion />
         <PhotoFrame
           photo={photos.hero}
-          className="home-hero__image"
+          className={`home-hero__image ${styles.coverImage}`}
           priority
-          sizes="100vw"
+          sizes="(max-width: 700px) 100vw, 65vw"
           label="Photographie principale du portfolio à importer"
         />
-        <div className="home-hero__veil" />
-        <div className="home-hero__content">
-          <p>{t["home.hero.name"]}</p>
-          <h1 id="portfolio-title">{t["home.hero.title"]}</h1>
-          <span>{t["brand.role"]}</span>
+        <div className={`home-hero__veil ${styles.veil}`} aria-hidden="true" />
+
+        <div className={`home-hero__content ${styles.content}`}>
+          <div className={styles.topline}>
+            <p>{t["home.hero.name"]}</p>
+            <span>01 / 03</span>
+          </div>
+
+          <div className={styles.headline}>
+            <p>{t["home.contact.kicker"]}</p>
+            <h1 id="portfolio-title">{t["home.hero.title"]}</h1>
+          </div>
+
+          <div className={styles.bottomline}>
+            <span>{t["brand.role"]}</span>
+            <Link className={styles.lineHoverLink} href="/contact">{t["home.contact.link"]} <span aria-hidden="true">↗</span></Link>
+          </div>
         </div>
-        <a className="home-hero__scroll" href="#a-propos">
+
+        <a className={`home-hero__scroll ${styles.scroll}`} href="#univers">
           {t["home.hero.scroll"]}
         </a>
+        <span className={styles.vertical} aria-hidden="true">{t["brand.name"]}</span>
       </section>
 
-      <section className="about-section" id="a-propos">
-        <div className="section-number">01</div>
+      <section className={styles.index} id="univers" aria-labelledby="univers-title">
+        <div className={styles.indexIntro}>
+          <p>{t["home.univers.eyebrow"]}</p>
+          <h2 id="univers-title"><span className={styles.gradientText}>{t["home.univers.title"]}</span></h2>
+        </div>
+        <div className={styles.indexGrid}>
+          {categorySlugs.map((slug, index) => (
+            <Link className={styles.indexCard} href={`/galerie/${slug}`} key={slug}>
+              <PhotoFrame
+                photo={photos[HOME_UNIVERSE_SLOTS[slug]]}
+                className={styles.indexPhoto}
+                sizes="(max-width: 700px) 100vw, 33vw"
+                label={`Série ${t[`gallery.${slug}.title`]} à importer`}
+              />
+              <span className={styles.progressiveBlur} aria-hidden="true" />
+              <span className={styles.indexNumber}>0{index + 1}</span>
+              <div className={styles.indexLabel}>
+                <span>{t[`gallery.${slug}.eyebrow`]}</span>
+                <h3>{t[`gallery.${slug}.title`]}</h3>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <p className={styles.designCredit}>Effet de flou inspiré de <a href="https://www.skiper-ui.com/v1/skiper41" target="_blank" rel="noopener noreferrer">Skiper UI</a></p>
+      </section>
+
+      <section className="about-section" id="a-propos" aria-labelledby="about-title">
+        <div className="section-number">01 / 04</div>
         <div className="about-section__image">
           <PhotoFrame
             photo={photos.about}
@@ -57,7 +100,7 @@ export default async function HomePage() {
         </div>
         <div className="about-section__copy">
           <p className="eyebrow">{t["home.about.eyebrow"]}</p>
-          <h2>{t["home.about.title"]}</h2>
+          <h2 id="about-title">{t["home.about.title"]}</h2>
           <p>{t["home.about.paragraph1"]}</p>
           <p>{t["home.about.paragraph2"]}</p>
         </div>
@@ -95,50 +138,18 @@ export default async function HomePage() {
           sizes="100vw"
           label="Photographie du bandeau citation à importer"
         />
-        <div className="quote-section__veil" />
+        <div className="quote-section__veil" aria-hidden="true" />
         <blockquote>
           <p>« {t["home.quote.text"]} »</p>
           <cite>— {t["home.quote.author"]}</cite>
         </blockquote>
       </section>
 
-      <section className="univers-section" id="univers" aria-labelledby="univers-title">
-        <header>
-          <p className="eyebrow">{t["home.univers.eyebrow"]}</p>
-          <h2 id="univers-title">{t["home.univers.title"]}</h2>
-        </header>
-        <div className="univers-grid">
-          {categorySlugs.map((slug, index) => {
-            const category = categoryContent[slug];
-            return (
-              <Link
-                href={`/galerie/${slug}`}
-                className="universe-card"
-                key={slug}
-                style={{ "--category-color": category.themeColor } as React.CSSProperties}
-              >
-                <PhotoFrame
-                  photo={photos[HOME_UNIVERSE_SLOTS[slug]]}
-                  label={`Série ${t[`gallery.${slug}.title`]} à importer`}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-                <span className="universe-card__index">0{index + 1}</span>
-                <div>
-                  <p>{t[`gallery.${slug}.eyebrow`]}</p>
-                  <h3>{t[`gallery.${slug}.title`]}</h3>
-                  <span>{t["home.univers.link"]}</span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
       <section className="contact-callout">
         <p>{t["home.contact.kicker"]}</p>
         <h2>{t["home.contact.title"]}</h2>
         <Link className="text-link" href="/contact">
-          {t["home.contact.link"]} <span>→</span>
+          {t["home.contact.link"]} <span aria-hidden="true">↗</span>
         </Link>
       </section>
     </>

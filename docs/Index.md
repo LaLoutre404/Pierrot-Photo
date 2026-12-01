@@ -1,7 +1,7 @@
 # Documentation du portfolio Pierre Bousquet
 
 > Point d’entrée technique et fonctionnel du projet — état local au 1er décembre 2026.
-> La variante `/accueil-v2` est une route de comparaison non indexée.
+> La direction visuelle de l’accueil est appliquée aux pages publiques du site.
 
 ## Sommaire
 
@@ -32,7 +32,7 @@ Ce projet est le portfolio de **Pierre Bousquet**, photographe. Le site présent
 
 La page d’accueil du code local comprend une photo avec parallaxe et une signature « Studio Pierro » qui se réduit et remonte dans l’en-tête pendant le défilement. Les préférences de mouvement réduit sont prises en compte. Les fonds sombres utilisent `#141415`. La signature est temporaire en attendant le logo définitif.
 
-La route `/accueil-v2` propose une couverture alternative et un accès direct aux trois galeries. Elle réutilise les photos de l’accueil, les textes du back-office et l’animation existante. Ses styles restent isolés dans `app/accueil-v2/page.module.css`. Elle adapte trois effets de React Bits, Skiper UI et Vengeance UI ; leurs sources et licences figurent dans [`third-party-ui.md`](./third-party-ui.md). Cette route de comparaison est exclue de l’indexation et du sitemap.
+L’accueil présente les trois galeries dès la sortie de la couverture, puis les sections « À propos », compétences, citation et contact. Il réutilise les photos et les textes du back-office. Les effets de la couverture et des cartes sont isolés dans `app/page.module.css` ; les couleurs, la typographie et les mises en page communes sont dans `app/globals.css`. Les adaptations de React Bits, Skiper UI et Vengeance UI, ainsi que leurs sources et licences, figurent dans [`third-party-ui.md`](./third-party-ui.md).
 
 ## Architecture
 
@@ -84,8 +84,7 @@ L’alias TypeScript `@/` pointe vers la racine du projet. Les types applicatifs
 
 | Route | Fonction | Source principale |
 | --- | --- | --- |
-| `/` | Accueil, présentation, compétences, univers, contact | [`app/page.tsx`](../app/page.tsx) |
-| `/accueil-v2` | Couverture alternative à comparer, sans indexation | [`app/accueil-v2/page.tsx`](../app/accueil-v2/page.tsx) |
+| `/` | Couverture, univers, présentation, compétences et contact | [`app/page.tsx`](../app/page.tsx) |
 | `/galerie/[slug]` | Galeries Shooting, Spectacle vivant et Sport | [`app/galerie/[slug]/page.tsx`](<../app/galerie/[slug]/page.tsx>) |
 | `/avis-clients` | Invitation à laisser un avis sur Google | [`app/avis-clients/page.tsx`](../app/avis-clients/page.tsx) |
 | `/contact` | Téléphone, Instagram et courriel | [`app/contact/page.tsx`](../app/contact/page.tsx) |
