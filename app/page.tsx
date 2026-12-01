@@ -56,37 +56,10 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <a className={`home-hero__scroll ${styles.scroll}`} href="#univers">
+        <a className={`home-hero__scroll ${styles.scroll}`} href="#a-propos">
           {t["home.hero.scroll"]}
         </a>
         <span className={styles.vertical} aria-hidden="true">{t["brand.name"]}</span>
-      </section>
-
-      <section className={styles.index} id="univers" aria-labelledby="univers-title">
-        <div className={styles.indexIntro}>
-          <p>{t["home.univers.eyebrow"]}</p>
-          <h2 id="univers-title"><span className={styles.gradientText}>{t["home.univers.title"]}</span></h2>
-        </div>
-        <div className={styles.indexGrid}>
-          {categorySlugs.map((slug, index) => (
-            <Link className={styles.indexCard} href={`/galerie/${slug}`} key={slug}>
-              <PhotoFrame
-                photo={photos[HOME_UNIVERSE_SLOTS[slug]]}
-                className={styles.indexPhoto}
-                sizes="(max-width: 700px) 100vw, 33vw"
-                label={`Série ${t[`gallery.${slug}.title`]} à importer`}
-              />
-              <span className={styles.progressiveBlur} aria-hidden="true" />
-              <span className={styles.indexNumber}>0{index + 1}</span>
-              <div className={styles.indexLabel}>
-                <span>{t[`gallery.${slug}.eyebrow`]}</span>
-                <h3>{t[`gallery.${slug}.title`]}</h3>
-                <span aria-hidden="true">↗</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-        <p className={styles.designCredit}>Effet de flou inspiré de <a href="https://www.skiper-ui.com/v1/skiper41" target="_blank" rel="noopener noreferrer">Skiper UI</a></p>
       </section>
 
       <section className="about-section" id="a-propos" aria-labelledby="about-title">
@@ -143,6 +116,31 @@ export default async function HomePage() {
           <p>« {t["home.quote.text"]} »</p>
           <cite>— {t["home.quote.author"]}</cite>
         </blockquote>
+      </section>
+
+      <section className={styles.index} id="univers" aria-labelledby="univers-title">
+        <div className={styles.indexIntro}>
+          <h2 id="univers-title"><span className={styles.gradientText}>{t["home.univers.title"]}</span></h2>
+        </div>
+        <div className={styles.indexGrid}>
+          {categorySlugs.map((slug, index) => (
+            <Link className={styles.indexCard} href={`/galerie/${slug}`} key={slug}>
+              <PhotoFrame
+                photo={photos[HOME_UNIVERSE_SLOTS[slug]]}
+                className={styles.indexPhoto}
+                sizes="(max-width: 700px) 100vw, 33vw"
+                label={`Série ${t[`gallery.${slug}.title`]} à importer`}
+              />
+              <span className={styles.progressiveBlur} aria-hidden="true" />
+              <span className={styles.indexNumber}>0{index + 1}</span>
+              <div className={styles.indexLabel}>
+                <span>{t[`gallery.${slug}.eyebrow`]}</span>
+                <h3>{t[`gallery.${slug}.title`]}</h3>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="contact-callout">

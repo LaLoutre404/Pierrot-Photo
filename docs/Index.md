@@ -32,7 +32,7 @@ Ce projet est le portfolio de **Pierre Bousquet**, photographe. Le site présent
 
 La page d’accueil du code local comprend une photo avec parallaxe et une signature « Studio Pierro » qui se réduit et remonte dans l’en-tête pendant le défilement. Les préférences de mouvement réduit sont prises en compte. Les fonds sombres utilisent `#141415`. La signature est temporaire en attendant le logo définitif.
 
-L’accueil présente les trois galeries dès la sortie de la couverture, puis les sections « À propos », compétences, citation et contact. Il réutilise les photos et les textes du back-office. Les effets de la couverture et des cartes sont isolés dans `app/page.module.css` ; les couleurs, la typographie et les mises en page communes sont dans `app/globals.css`. Les adaptations de React Bits, Skiper UI et Vengeance UI, ainsi que leurs sources et licences, figurent dans [`third-party-ui.md`](./third-party-ui.md).
+L’accueil présente la couverture, puis les sections « À propos », compétences, citation, trois galeries et contact. Il réutilise les photos et les textes du back-office. Les effets de la couverture et des cartes sont isolés dans `app/page.module.css` ; les couleurs, la typographie et les mises en page communes sont dans `app/globals.css`. Les adaptations de React Bits, Skiper UI et Vengeance UI, ainsi que leurs sources et licences, figurent dans [`third-party-ui.md`](./third-party-ui.md).
 
 ## Architecture
 
@@ -84,7 +84,7 @@ L’alias TypeScript `@/` pointe vers la racine du projet. Les types applicatifs
 
 | Route | Fonction | Source principale |
 | --- | --- | --- |
-| `/` | Couverture, univers, présentation, compétences et contact | [`app/page.tsx`](../app/page.tsx) |
+| `/` | Couverture, présentation, compétences, citation, univers et contact | [`app/page.tsx`](../app/page.tsx) |
 | `/galerie/[slug]` | Galeries Shooting, Spectacle vivant et Sport | [`app/galerie/[slug]/page.tsx`](<../app/galerie/[slug]/page.tsx>) |
 | `/avis-clients` | Invitation à laisser un avis sur Google | [`app/avis-clients/page.tsx`](../app/avis-clients/page.tsx) |
 | `/contact` | Téléphone, Instagram et courriel | [`app/contact/page.tsx`](../app/contact/page.tsx) |

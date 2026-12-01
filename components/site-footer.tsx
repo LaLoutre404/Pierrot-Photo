@@ -24,6 +24,7 @@ export function SiteFooter({ t }: { t: SiteTexts }) {
         <div>
           <Link href="/mentions-legales">{t["footer.legal"]}</Link>
           <Link href="/politique-confidentialite">{t["footer.privacy"]}</Link>
+          <a href="https://www.skiper-ui.com/v1/skiper41" target="_blank" rel="noopener noreferrer">Skiper UI</a>
           <Link href="/admin" aria-label="Administration du portfolio">
             {t["footer.admin"]}
           </Link>

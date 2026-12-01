@@ -8,7 +8,7 @@ La page d’accueil `/` adapte trois composants à copier dans son CSS local. Le
 | Flou progressif | [ProgressiveBlur, Skiper UI](https://www.skiper-ui.com/v1/skiper41) | Bas des cartes photo |
 | Soulignement au survol | [LineHoverLink, Vengeance UI](https://www.vengenceui.com/components/line-hover-link) | Lien de contact du héros |
 
-La version gratuite de Skiper UI demande une attribution. Elle figure sous les cartes sur `/`.
+La version gratuite de Skiper UI demande une attribution. Elle figure dans le pied de page.
 
 ## Notices de licence
 
