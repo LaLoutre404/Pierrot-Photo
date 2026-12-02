@@ -26,42 +26,44 @@ export default async function HomePage() {
   return (
     <>
       <noscript>
-        <style>{`body:has(.home-hero) .wordmark{visibility:visible!important;transform:none!important} .home-hero .home-hero__content{visibility:visible!important;opacity:1!important}`}</style>
+        <style>{`body:has(.home-hero) .wordmark{visibility:visible!important;transform:none!important}.home-hero-stage{height:auto!important}.home-hero{position:relative!important;top:auto!important}.home-hero .home-hero__content{visibility:visible!important;opacity:1!important}.home-hero__scroll,.home-hero .${styles.vertical}{opacity:1!important;pointer-events:auto!important}`}</style>
       </noscript>
 
-      <section className={`home-hero ${styles.cover}`} aria-labelledby="portfolio-title">
-        <HomeHeroMotion />
-        <PhotoFrame
-          photo={photos.hero}
-          className={`home-hero__image ${styles.coverImage}`}
-          priority
-          sizes="(max-width: 700px) 100vw, 65vw"
-          label="Photographie principale du portfolio à importer"
-        />
-        <div className={`home-hero__veil ${styles.veil}`} aria-hidden="true" />
+      <div className="home-hero-stage">
+        <section className={`home-hero ${styles.cover}`} aria-labelledby="portfolio-title">
+          <HomeHeroMotion />
+          <PhotoFrame
+            photo={photos.hero}
+            className={`home-hero__image ${styles.coverImage}`}
+            priority
+            sizes="(max-width: 700px) 100vw, 65vw"
+            label="Photographie principale du portfolio à importer"
+          />
+          <div className={`home-hero__veil ${styles.veil}`} aria-hidden="true" />
 
-        <div className={`home-hero__content ${styles.content}`}>
-          <div className={styles.topline}>
-            <p>{t["home.hero.name"]}</p>
-            <span>01 / 03</span>
+          <div className={`home-hero__content ${styles.content}`}>
+            <div className={styles.topline}>
+              <p>{t["home.hero.name"]}</p>
+              <span>01 / 03</span>
+            </div>
+
+            <div className={styles.headline}>
+              <p>{t["home.contact.kicker"]}</p>
+              <h1 id="portfolio-title">{t["home.hero.title"]}</h1>
+            </div>
+
+            <div className={styles.bottomline}>
+              <span>{t["brand.role"]}</span>
+              <Link className={styles.lineHoverLink} href="/contact">{t["home.contact.link"]} <span aria-hidden="true">↗</span></Link>
+            </div>
           </div>
 
-          <div className={styles.headline}>
-            <p>{t["home.contact.kicker"]}</p>
-            <h1 id="portfolio-title">{t["home.hero.title"]}</h1>
-          </div>
-
-          <div className={styles.bottomline}>
-            <span>{t["brand.role"]}</span>
-            <Link className={styles.lineHoverLink} href="/contact">{t["home.contact.link"]} <span aria-hidden="true">↗</span></Link>
-          </div>
-        </div>
-
-        <a className={`home-hero__scroll ${styles.scroll}`} href="#a-propos">
-          {t["home.hero.scroll"]}
-        </a>
-        <span className={styles.vertical} aria-hidden="true">{t["brand.name"]}</span>
-      </section>
+          <a className={`home-hero__scroll ${styles.scroll}`} href="#a-propos">
+            {t["home.hero.scroll"]}
+          </a>
+          <span className={styles.vertical} aria-hidden="true">{t["brand.name"]}</span>
+        </section>
+      </div>
 
       <section className="about-section" id="a-propos" aria-labelledby="about-title">
         <div className="about-section__image">

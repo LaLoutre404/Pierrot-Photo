@@ -253,9 +253,16 @@ img {
   text-transform: uppercase;
 }
 
+.home-hero-stage {
+  --hero-scroll-distance: clamp(42rem, 100svh, 64rem);
+  height: calc(100svh - var(--header-height) + var(--hero-scroll-distance));
+}
+
 .home-hero {
-  position: relative;
-  min-height: calc(100svh - var(--header-height));
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  min-height: 0;
   overflow: hidden;
   background: #141415;
   color: #fff;
@@ -314,6 +321,15 @@ body:has(.home-hero:not(.is-ready)) .wordmark {
 .home-hero .home-hero__content {
   opacity: 0;
   will-change: transform, opacity;
+}
+
+.home-hero__scroll {
+  opacity: var(--hero-reveal, 0);
+  pointer-events: none;
+}
+
+.home-hero.is-content-visible .home-hero__scroll {
+  pointer-events: auto;
 }
 
 .home-hero:not(.is-ready) .home-hero__content {
@@ -2219,6 +2235,15 @@ button:disabled {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-hero-stage {
+    height: auto;
+  }
+
+  .home-hero {
+    position: relative;
+    top: auto;
+  }
+
   body:has(.home-hero) .wordmark {
     visibility: visible;
     transform: none !important;
@@ -2228,6 +2253,11 @@ button:disabled {
     visibility: visible;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .home-hero__scroll {
+    opacity: 1;
+    pointer-events: auto;
   }
 
   html {

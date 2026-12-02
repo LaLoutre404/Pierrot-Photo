@@ -167,6 +167,7 @@
   text-transform: uppercase;
   transform: translateY(-50%);
   writing-mode: vertical-rl;
+  opacity: var(--hero-reveal, 0);
 }
 
 .index {
