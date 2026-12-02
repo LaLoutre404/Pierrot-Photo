@@ -204,6 +204,10 @@
   animation: gradientSweep 9s ease-in-out infinite alternate;
 }
 
+.gradientTextLight {
+  background-image: linear-gradient(110deg, #f7f4ec 15%, #c49a76 42%, #f7f4ec 70%);
+}
+
 @keyframes gradientSweep {
   to { background-position: 100% 0; }
 }

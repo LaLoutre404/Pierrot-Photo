@@ -64,7 +64,6 @@ export default async function HomePage() {
       </section>
 
       <section className="about-section" id="a-propos" aria-labelledby="about-title">
-        <div className="section-number">01 / 04</div>
         <div className="about-section__image">
           <PhotoFrame
             photo={photos.about}
@@ -83,26 +82,20 @@ export default async function HomePage() {
       <section className="skills-section" aria-labelledby="skills-title">
         <div className="skills-section__heading">
           <p className="eyebrow">{t["home.skills.eyebrow"]}</p>
-          <h2 id="skills-title">{t["home.skills.title"]}</h2>
+          <h2 id="skills-title"><span className={`${styles.gradientText} ${styles.gradientTextLight}`}>{t["home.skills.title"]}</span></h2>
         </div>
-        <ol className="skills-list">
-          {([1, 2, 3, 4] as const).map((number, index) => (
-            <li key={number}>
-              <span>0{index + 1}</span>
-              <p>{t[`home.skills.item${number}`]}</p>
+        <ol className="editorial-row" aria-label="Compétences photographiques">
+          {([1, 2, 3, 4] as const).map((number) => (
+            <li className="skill-card" key={number}>
+              <PhotoFrame
+                photo={photos[`skills-${number}`]}
+                label={`Photographie de compétences ${number} à choisir dans l’administration`}
+                sizes="(max-width: 640px) 50vw, 25vw"
+              />
+              <span className="skill-card__title">{t[`home.skills.item${number}`]}</span>
             </li>
           ))}
         </ol>
-        <div className="editorial-row" aria-label="Sélection photographique">
-          {(["skills-1", "skills-2", "skills-3", "skills-4"] as const).map((slot, index) => (
-            <PhotoFrame
-              key={slot}
-              photo={photos[slot]}
-              label={`Photographie de compétences ${index + 1} à choisir dans l’administration`}
-              sizes="(max-width: 640px) 50vw, 25vw"
-            />
-          ))}
-        </div>
       </section>
 
       <section className="quote-section">
@@ -142,16 +135,20 @@ export default async function HomePage() {
       </section>
 
       <section className="contact-callout">
-        <p>{t["home.contact.kicker"]}</p>
-        <h2>{t["home.contact.title"]}</h2>
-        <Link className="contact-callout__button" href="/contact">
-          <span className="contact-callout__button-label">{t["home.contact.link"]}</span>
-          <span className="contact-callout__button-arrow" aria-hidden="true">↗</span>
-          <span className="contact-callout__corner contact-callout__corner--top-left" aria-hidden="true" />
-          <span className="contact-callout__corner contact-callout__corner--top-right" aria-hidden="true" />
-          <span className="contact-callout__corner contact-callout__corner--bottom-left" aria-hidden="true" />
-          <span className="contact-callout__corner contact-callout__corner--bottom-right" aria-hidden="true" />
-        </Link>
+        <div className="contact-callout__inner">
+          <p>{t["home.contact.kicker"]}</p>
+          <div className="contact-callout__content">
+            <h2>{t["home.contact.title"]}</h2>
+            <Link className="contact-callout__button" href="/contact">
+              <span className="contact-callout__button-label">{t["home.contact.link"]}</span>
+              <span className="contact-callout__button-arrow" aria-hidden="true">↗</span>
+              <span className="contact-callout__corner contact-callout__corner--top-left" aria-hidden="true" />
+              <span className="contact-callout__corner contact-callout__corner--top-right" aria-hidden="true" />
+              <span className="contact-callout__corner contact-callout__corner--bottom-left" aria-hidden="true" />
+              <span className="contact-callout__corner contact-callout__corner--bottom-right" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </section>
     </>
   );
