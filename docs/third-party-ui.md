@@ -1,12 +1,15 @@
 # Composants d’interface du site
 
-La page d’accueil `/` adapte trois composants à copier dans son CSS local. Les autres pages publiques reprennent cette direction visuelle. Aucun script tiers ni dépendance npm n’est chargé par ces effets. Les couleurs, les liens et les textes restent ceux du projet.
+La page d’accueil `/` adapte les composants ci-dessous dans son code local. Les autres pages publiques reprennent cette direction visuelle. Aucun script tiers ni dépendance npm n’est chargé par ces effets. Les couleurs, les liens et les textes restent ceux du projet.
 
 | Effet | Source | Utilisation |
 | --- | --- | --- |
 | Dégradé typographique | [GradientText, React Bits](https://reactbits.dev/text-animations/gradient-text) | Titre des univers photographiques |
 | Flou progressif | [ProgressiveBlur, Skiper UI](https://www.skiper-ui.com/v1/skiper41) | Bas des cartes photo |
+| Agrandissement au survol | [ExpandOnHover, Skiper UI](https://skiper-ui.com/v1/skiper52) | Photographies des compétences |
 | Soulignement au survol | [LineHoverLink, Vengeance UI](https://www.vengenceui.com/components/line-hover-link) | Lien de contact du héros |
+| Révélation mot par mot | [Stagger Text, Vengeance UI](https://www.vengenceui.com/components/stagger-text) | Citation de l’accueil |
+| Coins animés | [Corner Button, Vengeance UI](https://www.vengenceui.com/components/corner-button) | Appel à contact de l’accueil |
 
 La version gratuite de Skiper UI demande une attribution. Elle figure dans le pied de page.
 

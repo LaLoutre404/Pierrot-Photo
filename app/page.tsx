@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HomeHeroMotion } from "@/components/home-hero-motion";
 import { PhotoFrame } from "@/components/photo-frame";
+import { QuoteReveal } from "@/components/quote-reveal";
 import { categorySlugs } from "@/content/site";
 import { getSiteTexts } from "@/lib/get-site-texts";
 import { HOME_UNIVERSE_SLOTS } from "@/lib/home-slots";
@@ -112,10 +113,7 @@ export default async function HomePage() {
           label="Photographie du bandeau citation à importer"
         />
         <div className="quote-section__veil" aria-hidden="true" />
-        <blockquote>
-          <p>« {t["home.quote.text"]} »</p>
-          <cite>— {t["home.quote.author"]}</cite>
-        </blockquote>
+        <QuoteReveal text={t["home.quote.text"]} author={t["home.quote.author"]} />
       </section>
 
       <section className={styles.index} id="univers" aria-labelledby="univers-title">
@@ -146,8 +144,13 @@ export default async function HomePage() {
       <section className="contact-callout">
         <p>{t["home.contact.kicker"]}</p>
         <h2>{t["home.contact.title"]}</h2>
-        <Link className="text-link" href="/contact">
-          {t["home.contact.link"]} <span aria-hidden="true">↗</span>
+        <Link className="contact-callout__button" href="/contact">
+          <span className="contact-callout__button-label">{t["home.contact.link"]}</span>
+          <span className="contact-callout__button-arrow" aria-hidden="true">↗</span>
+          <span className="contact-callout__corner contact-callout__corner--top-left" aria-hidden="true" />
+          <span className="contact-callout__corner contact-callout__corner--top-right" aria-hidden="true" />
+          <span className="contact-callout__corner contact-callout__corner--bottom-left" aria-hidden="true" />
+          <span className="contact-callout__corner contact-callout__corner--bottom-right" aria-hidden="true" />
         </Link>
       </section>
     </>
