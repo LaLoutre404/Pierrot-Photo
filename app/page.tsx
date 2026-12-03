@@ -44,7 +44,6 @@ export default async function HomePage() {
           <div className={`home-hero__content ${styles.content}`}>
             <div className={styles.topline}>
               <p>{t["home.hero.name"]}</p>
-              <span>01 / 03</span>
             </div>
 
             <div className={styles.headline}>

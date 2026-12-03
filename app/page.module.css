@@ -54,7 +54,6 @@
 }
 
 .topline p,
-.topline span,
 .bottomline span {
   margin: 0;
   font-size: 0.65rem;
@@ -62,10 +61,6 @@
   letter-spacing: 0.17em;
   text-align: left;
   text-transform: uppercase;
-}
-
-.topline span {
-  color: #d7bc99;
 }
 
 .headline {
